@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOADMATE INDIA | Smart Transport</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">🚛 LOADMATE <span>INDIA</span></div>
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#loads">Find Loads</a>
+        <a href="#post">Post Load</a>
+        <a href="#lorry">My Lorries</a>
+    </nav>
+    <button class="login-btn" onclick="showMessage('Welcome to LOADMATE INDIA!')">Login</button>
+</header>
+
+<section class="hero" id="dashboard">
+    <div>
+        <p class="tagline">SMART TRANSPORT. SMART BUSINESS.</p>
+        <h1>Find Loads.<br><span>Move Forward.</span></h1>
+        <p>Connect lorry owners and goods suppliers across India.
+           Find profitable loads and manage your transport business.</p>
+        <button class="main-btn" onclick="document.getElementById('loads').scrollIntoView({behavior:'smooth'})">
+            Explore Available Loads →
+        </button>
+    </div>
+    <div class="hero-image">🚚</div>
+</section>
+
+<section class="stats">
+    <div><h2 id="loadCount">6</h2><p>Available Loads</p></div>
+    <div><h2 id="lorryCount">0</h2><p>Registered Lorries</p></div>
+    <div><h2 id="tripCount">0</h2><p>Active Trips</p></div>
+    <div><h2>28+</h2><p>States & UTs</p></div>
+</section>
+
+<section class="section" id="loads">
+    <div class="section-heading">
+        <div>
+            <p class="tagline">FREIGHT MARKETPLACE</p>
+            <h2>Find Available Loads</h2>
+        </div>
+    </div>
+
+    <div class="search-box">
+        <input id="searchFrom" placeholder="Pickup city or state">
+        <input id="searchTo" placeholder="Destination city or state">
+        <select id="searchType">
+            <option value="">All Goods</option>
+            <option>Textiles</option>
+            <option>Food Products</option>
+            <option>Industrial Goods</option>
+            <option>Construction Materials</option>
+            <option>Electronics</option>
+        </select>
+        <button class="main-btn" onclick="searchLoads()">Search Loads</button>
+    </div>
+
+    <div class="load-grid" id="loadContainer"></div>
+</section>
+
+<section class="section colored-section" id="post">
+    <p class="tagline">FOR GOODS SUPPLIERS</p>
+    <h2>Post Your Transport Load</h2>
+    <p class="section-description">Enter your goods details and connect with available lorry owners.</p>
+
+    <form id="loadForm" class="form-box">
+        <input name="goods" placeholder="Goods / Material Name" required>
+        <input name="from" placeholder="Pickup Location" required>
+        <input name="to" placeholder="Destination Location" required>
+        <input name="weight" type="number" min="0.1" step="0.1" placeholder="Weight in Tonnes" required>
+        <input name="amount" type="number" min="1" placeholder="Freight Amount (₹)" required>
+        <input name="date" type="date" required>
+        <button class="main-btn" type="submit">Publish Load</button>
+    </form>
+</section>
+
+<section class="section" id="lorry">
+    <p class="tagline">FOR LORRY OWNERS</p>
+    <h2>Register Your Lorry</h2>
+
+    <form id="lorryForm" class="form-box">
+        <input name="number" placeholder="Vehicle Number" required>
+        <select name="type" required>
+            <option value="">Select Lorry Type</option>
+            <option>Mini Truck</option>
+            <option>LCV</option>
+            <option>6 Wheeler</option>
+            <option>10 Wheeler</option>
+            <option>Trailer</option>
+        </select>
+        <input name="capacity" type="number" min="0.1" placeholder="Capacity (Tonnes)" required>
+        <input name="location" placeholder="Current Location" required>
+        <input name="driver" placeholder="Driver Name">
+        <input name="phone" type="tel" placeholder="Driver Phone">
+        <button class="main-btn" type="submit">Register Lorry</button>
+    </form>
+
+    <div id="lorryContainer" class="lorry-grid"></div>
+</section>
+
+<section class="section colored-section" id="profit">
+    <p class="tagline">SMART TRIP PLANNING</p>
+    <h2>Trip Profit Calculator</h2>
+    <form id="profitForm" class="form-box">
+        <input id="freight" type="number" placeholder="Freight Amount (₹)" value="25000" required>
+        <input id="distance" type="number" placeholder="Distance (KM)" value="450" required>
+        <input id="mileage" type="number" step="0.1" placeholder="Mileage (KM/Litre)" value="4" required>
+        <input id="diesel" type="number" placeholder="Diesel Price (₹)" value="95" required>
+        <input id="toll" type="number" placeholder="Toll Charges (₹)" value="1800" required>
+        <input id="other" type="number" placeholder="Other Expenses (₹)" value="2500" required>
+        <button class="main-btn" type="submit">Calculate Profit</button>
+    </form>
+    <div id="profitResult" class="profit-result">Estimated Profit: ₹0</div>
+</section>
+
+<section class="section" id="tracking">
+    <p class="tagline">TRANSPORT MANAGEMENT</p>
+    <h2>Trip Tracking Records</h2>
+    <form id="tripForm" class="form-box">
+        <input name="goods" placeholder="Goods Name" required>
+        <input name="vehicle" placeholder="Vehicle Number" required>
+        <input name="from" placeholder="Pickup Location" required>
+        <input name="to" placeholder="Destination" required>
+        <button class="main-btn" type="submit">Create Trip</button>
+    </form>
+    <div id="tripContainer" class="lorry-grid"></div>
+</section>
+
+<footer>
+    <h2>🚛 LOADMATE INDIA</h2>
+    <p>Connecting Loads. Connecting India.</p>
+    <p>© 2026 LOADMATE INDIA. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
